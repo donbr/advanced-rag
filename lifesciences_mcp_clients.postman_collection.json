@@ -1,0 +1,612 @@
+{
+  "info": {
+    "name": "LifeSciences MCP Clients",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Requests derived from lifesciences_mcp/clients in donbr/lifesciences-research. Set API keys and base URLs via collection variables as needed."
+  },
+  "variable": [
+    {
+      "key": "biogrid_base_url",
+      "value": "https://webservice.thebiogrid.org"
+    },
+    {
+      "key": "biogrid_api_key",
+      "value": ""
+    },
+    {
+      "key": "chembl_base_url",
+      "value": "https://www.ebi.ac.uk/chembl/api/data"
+    },
+    {
+      "key": "clinicaltrials_base_url",
+      "value": "https://clinicaltrials.gov/api/v2"
+    },
+    {
+      "key": "drugbank_public_base_url",
+      "value": "https://go.drugbank.com"
+    },
+    {
+      "key": "drugbank_commercial_base_url",
+      "value": "https://api.drugbank.com/v1"
+    },
+    {
+      "key": "drugbank_base_url",
+      "value": "https://go.drugbank.com"
+    },
+    {
+      "key": "drugbank_api_key",
+      "value": ""
+    },
+    {
+      "key": "ensembl_base_url",
+      "value": "https://rest.ensembl.org"
+    },
+    {
+      "key": "entrez_base_url",
+      "value": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+    },
+    {
+      "key": "hgnc_base_url",
+      "value": "https://rest.genenames.org"
+    },
+    {
+      "key": "iuphar_base_url",
+      "value": "https://www.guidetopharmacology.org/services"
+    },
+    {
+      "key": "opentargets_graphql_url",
+      "value": "https://api.platform.opentargets.org/api/v4/graphql"
+    },
+    {
+      "key": "pubchem_base_url",
+      "value": "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
+    },
+    {
+      "key": "string_base_url",
+      "value": "https://string-db.org/api"
+    },
+    {
+      "key": "uniprot_base_url",
+      "value": "https://rest.uniprot.org"
+    },
+    {
+      "key": "wikipathways_base_url",
+      "value": "http://webservice.wikipathways.org"
+    },
+    {
+      "key": "wikipathways_json_base_url",
+      "value": "https://www.wikipathways.org/json"
+    }
+  ],
+  "item": [
+    {
+      "name": "BioGRID",
+      "item": [
+        {
+          "name": "Get interactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{biogrid_base_url}}/interactions/?geneList={{gene_symbol}}&taxId={{tax_id}}&includeInterspecies={{include_interspecies}}&format=json&accesskey={{biogrid_api_key}}"
+            },
+            "description": "Maps to BioGridClient.get_interactions in biogrid.py."
+          }
+        }
+      ]
+    },
+    {
+      "name": "ChEMBL",
+      "item": [
+        {
+          "name": "Base URL (SDK-backed)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{chembl_base_url}}/"
+            },
+            "description": "ChEMBL client uses chembl_webresource_client SDK; endpoints are not explicitly constructed in the client. This request is a placeholder against the base URL."
+          }
+        }
+      ]
+    },
+    {
+      "name": "ClinicalTrials.gov",
+      "item": [
+        {
+          "name": "Search studies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{clinicaltrials_base_url}}/studies?query.term={{query}}&pageSize={{page_size}}&pageToken={{page_token}}"
+            },
+            "description": "Maps to ClinicalTrialsClient.search_trials in clinicaltrials.py."
+          }
+        },
+        {
+          "name": "Get study",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{clinicaltrials_base_url}}/studies/{{nct_number}}?format=json"
+            },
+            "description": "Maps to ClinicalTrialsClient.get_trial in clinicaltrials.py."
+          }
+        }
+      ]
+    },
+    {
+      "name": "DrugBank",
+      "item": [
+        {
+          "name": "Search drugs (public)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{drugbank_base_url}}/unearth/q?query={{query}}"
+            },
+            "description": "Maps to DrugBankClient.search_drugs when using public base URL."
+          }
+        },
+        {
+          "name": "List drugs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{drugbank_base_url}}/drugs?page={{page}}&per_page={{per_page}}"
+            },
+            "description": "Maps to DrugBankClient.search_drugs when using commercial base URL."
+          }
+        },
+        {
+          "name": "Get drug",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{drugbank_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{drugbank_base_url}}/drugs/{{db_id}}"
+            },
+            "description": "Maps to DrugBankClient.get_drug in drugbank.py."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ensembl",
+      "item": [
+        {
+          "name": "Search genes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ensembl_base_url}}/xrefs/symbol/{{normalized_species}}/{{query}}"
+            }
+          }
+        },
+        {
+          "name": "Get gene",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ensembl_base_url}}/lookup/id/{{ensembl_id}}"
+            }
+          }
+        },
+        {
+          "name": "Get gene xrefs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ensembl_base_url}}/xrefs/id/{{ensembl_id}}"
+            }
+          }
+        },
+        {
+          "name": "Get transcript",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ensembl_base_url}}/lookup/id/{{transcript_id}}"
+            }
+          }
+        },
+        {
+          "name": "Get transcript xrefs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ensembl_base_url}}/xrefs/id/{{transcript_id}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Entrez",
+      "item": [
+        {
+          "name": "ESearch",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{entrez_base_url}}/esearch.fcgi?db={{db}}&term={{term}}&retmode=json"
+            }
+          }
+        },
+        {
+          "name": "ESummary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{entrez_base_url}}/esummary.fcgi?db={{db}}&id={{id}}&retmode=json"
+            }
+          }
+        },
+        {
+          "name": "EFetch",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{entrez_base_url}}/efetch.fcgi?db={{db}}&id={{id}}&retmode=json"
+            }
+          }
+        },
+        {
+          "name": "ELink",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{entrez_base_url}}/elink.fcgi?dbfrom={{dbfrom}}&db={{db}}&id={{id}}&retmode=json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "HGNC",
+      "item": [
+        {
+          "name": "Search genes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{hgnc_base_url}}/search/{{query}}"
+            }
+          }
+        },
+        {
+          "name": "Search by alias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{hgnc_base_url}}/search/alias_symbol/{{query}}"
+            }
+          }
+        },
+        {
+          "name": "Get gene",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{hgnc_base_url}}/fetch/hgnc_id/{{numeric_id}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "IUPHAR",
+      "item": [
+        {
+          "name": "Fetch ligands",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{iuphar_base_url}}/ligands?name={{name}}&type={{type}}&includePubs={{include_pubs}}"
+            }
+          }
+        },
+        {
+          "name": "Ligand detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{iuphar_base_url}}/ligands/{{ligand_id}}"
+            }
+          }
+        },
+        {
+          "name": "Ligand synonyms",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{iuphar_base_url}}/ligands/{{ligand_id}}/synonyms"
+            }
+          }
+        },
+        {
+          "name": "Ligand database links",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{iuphar_base_url}}/ligands/{{ligand_id}}/databaseLinks"
+            }
+          }
+        },
+        {
+          "name": "Fetch targets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{iuphar_base_url}}/targets?name={{name}}&type={{type}}"
+            }
+          }
+        },
+        {
+          "name": "Target detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{iuphar_base_url}}/targets/{{target_id}}"
+            }
+          }
+        },
+        {
+          "name": "Target database links",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{iuphar_base_url}}/targets/{{target_id}}/databaseLinks"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Open Targets",
+      "item": [
+        {
+          "name": "Search targets (GraphQL)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{opentargets_graphql_url}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query SearchTargets($queryString: String!, $size: Int!, $index: Int!) { search(queryString: $queryString, entityNames: [\\\"target\\\"], page: {size: $size, index: $index}) { hits { id name description entity } total } }\",\n  \"variables\": {\n    \"queryString\": \"TP53\",\n    \"size\": 10,\n    \"index\": 0\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get target (GraphQL)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{opentargets_graphql_url}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetTarget($ensemblId: String!) { target(ensemblId: $ensemblId) { id approvedSymbol approvedName biotype functionDescriptions dbXrefs { source id } } }\",\n  \"variables\": {\n    \"ensemblId\": \"ENSG00000141510\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get associations (GraphQL)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{opentargets_graphql_url}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetAssociations($ensemblId: String!, $size: Int!, $index: Int!) { target(ensemblId: $ensemblId) { id associatedDiseases(page: {size: $size, index: $index}) { rows { disease { id name } score } count } } }\",\n  \"variables\": {\n    \"ensemblId\": \"ENSG00000141510\",\n    \"size\": 10,\n    \"index\": 0\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PubChem",
+      "item": [
+        {
+          "name": "Resolve name to CIDs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{pubchem_base_url}}/compound/name/{{name}}/cids/JSON"
+            }
+          }
+        },
+        {
+          "name": "Get compound properties",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{pubchem_base_url}}/compound/cid/{{cid_str}}/property/{{prop_str}}/JSON"
+            }
+          }
+        },
+        {
+          "name": "Get compound synonyms",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{pubchem_base_url}}/compound/cid/{{cid}}/synonyms/JSON"
+            }
+          }
+        },
+        {
+          "name": "Get registry IDs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{pubchem_base_url}}/compound/cid/{{cid}}/xrefs/RegistryID/JSON"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "STRING",
+      "item": [
+        {
+          "name": "Resolve identifiers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{string_base_url}}/json/resolve?identifiers={{identifiers}}&species={{species}}"
+            }
+          }
+        },
+        {
+          "name": "Get network",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{string_base_url}}/json/network?identifiers={{identifiers}}&species={{species}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "UniProt",
+      "item": [
+        {
+          "name": "Search proteins",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{uniprot_base_url}}/uniprotkb/search?query={{query}}&size={{size}}&format=json"
+            }
+          }
+        },
+        {
+          "name": "Get protein",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{uniprot_base_url}}/uniprotkb/{{accession}}.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "WikiPathways",
+      "item": [
+        {
+          "name": "Find pathways by text",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{wikipathways_base_url}}/findPathwaysByText?query={{query}}&species={{species}}"
+            }
+          }
+        },
+        {
+          "name": "Find pathways by xref (JSON cache)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{wikipathways_json_base_url}}/findPathwaysByXref.json"
+            }
+          }
+        },
+        {
+          "name": "Get pathway info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{wikipathways_base_url}}/getPathwayInfo?pwId={{pathway_id}}"
+            }
+          }
+        },
+        {
+          "name": "Get pathway xrefs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{wikipathways_base_url}}/getXrefList?pwId={{pathway_id}}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
